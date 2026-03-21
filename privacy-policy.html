@@ -3,232 +3,593 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – Drawlink</title>
-  <meta name="description" content="Drawlink Privacy Policy – Learn how we collect, use, and protect your personal information." />
+  <title>Privacy Policy – DrawLink</title>
+  <meta name="description" content="DrawLink Privacy Policy – learn how we collect, use, and protect your personal information." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #6C63FF;
+      --accent-light: #A78BFA;
+      --bg: #0F0F0F;
+      --surface: #1A1A2E;
+      --surface2: #16213E;
+      --text: #E8E8F0;
+      --muted: #8888AA;
+      --border: rgba(108,99,255,0.15);
+    }
     body {
       font-family: 'Inter', sans-serif;
-      background: #0f0f13;
-      color: #e8e8f0;
-      line-height: 1.8;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
     }
     header {
-      background: #13131b;
-      border-bottom: 1px solid #1e1e2e;
-      padding: 1.2rem 2rem;
+      background: linear-gradient(135deg, #0F0F0F 0%, #1A1A2E 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
       display: flex;
       align-items: center;
       gap: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(12px);
     }
     header a {
-      color: #888;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    header a:hover { color: var(--accent); }
+    header .sep { color: var(--border); }
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6C63FF, #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6C63FF, #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .effective-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+    .toc h3 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .toc ol {
+      padding-left: 1.2rem;
+    }
+    .toc li {
+      margin-bottom: 0.35rem;
+    }
+    .toc a {
+      color: var(--accent-light);
       text-decoration: none;
       font-size: 0.9rem;
       transition: color 0.2s;
     }
-    header a:hover { color: #a78bfa; }
-    .logo {
-      font-size: 1.3rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #a78bfa, #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .sep { color: #333; }
-    .page-title { font-size: 0.95rem; color: #ccc; }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 4rem 2rem 6rem;
-    }
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, #a78bfa, #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .meta {
-      font-size: 0.85rem;
-      color: #666;
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    section {
       margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid #1e1e2e;
     }
     h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #c4b5fd;
-      margin-top: 2.5rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+      padding-top: 0.5rem;
     }
     h3 {
       font-size: 1rem;
       font-weight: 600;
-      color: #a78bfa;
+      color: var(--text);
       margin-top: 1.5rem;
       margin-bottom: 0.5rem;
     }
-    p { color: #b0b0c4; margin-bottom: 1rem; }
-    ul {
-      color: #b0b0c4;
+    p { margin-bottom: 0.9rem; color: var(--text); }
+    ul, ol {
       padding-left: 1.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
-    ul li { margin-bottom: 0.4rem; }
-    a { color: #a78bfa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    li { margin-bottom: 0.4rem; }
     .highlight-box {
-      background: #1a1a2e;
-      border: 1px solid #2a2a4a;
-      border-left: 3px solid #a78bfa;
-      border-radius: 8px;
-      padding: 1rem 1.3rem;
-      margin: 1.5rem 0;
-      color: #c4b5fd;
-      font-size: 0.92rem;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
     }
+    .highlight-box strong { color: var(--accent-light); }
+    .badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: var(--accent-light);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+    }
+    td {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    a { color: var(--accent-light); }
     footer {
       text-align: center;
       padding: 2rem;
-      border-top: 1px solid #1e1e2e;
-      color: #444;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      main { padding: 2rem 1.25rem 4rem; }
+      .page-title { font-size: 1.6rem; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="logo">Drawlink</a>
-    <span class="sep">›</span>
-    <span class="page-title">Privacy Policy</span>
-  </header>
 
-  <main>
-    <h1>Privacy Policy</h1>
-    <p class="meta">Effective Date: March 21, 2026 &nbsp;·&nbsp; Last Updated: March 21, 2026</p>
+<header>
+  <a href="index.html" class="logo-text">DrawLink</a>
+  <span class="sep">›</span>
+  <a href="index.html">Legal</a>
+  <span class="sep">›</span>
+  <a href="#">Privacy Policy</a>
+</header>
 
+<main>
+
+  <h1 class="page-title">Privacy Policy</h1>
+  <p class="effective-date">
+    Last updated: <strong>March 14, 2026</strong> &nbsp;|&nbsp;
+    Effective date: <strong>March 14, 2026</strong>
+  </p>
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#information-we-collect">Information We Collect</a></li>
+      <li><a href="#how-we-use">How We Use Your Information</a></li>
+      <li><a href="#sharing">Sharing Your Information</a></li>
+      <li><a href="#user-content">User-Generated Content</a></li>
+      <li><a href="#permissions">Device Permissions</a></li>
+      <li><a href="#notifications">Push Notifications</a></li>
+      <li><a href="#third-parties">Third-Party Services</a></li>
+      <li><a href="#data-retention">Data Retention</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#children">Children's Privacy</a></li>
+      <li><a href="#your-rights">Your Rights</a></li>
+      <li><a href="#gdpr">GDPR / International Users</a></li>
+      <li><a href="#ccpa">California Privacy Rights (CCPA)</a></li>
+      <li><a href="#changes">Changes to This Policy</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section id="overview">
+    <h2>1. Overview</h2>
+    <p>
+      Welcome to <strong>DrawLink</strong> ("we", "our", or "us"). DrawLink is a social drawing and
+      creativity platform that lets you share drawings, connect with friends, participate in weekly
+      drawing contests, and exchange messages. This Privacy Policy explains what personal data we
+      collect, why we collect it, and how we use and protect it.
+    </p>
+    <p>
+      By downloading, installing, or using DrawLink, you agree to the practices described in this
+      Privacy Policy. If you do not agree, please do not use the application.
+    </p>
     <div class="highlight-box">
-      This Privacy Policy explains how Drawlink ("we," "us," or "our") collects, uses, shares, and protects information about you when you use our mobile application and related services. By using Drawlink, you agree to the practices described in this policy.
+      <strong>Our commitment:</strong> We collect only the data necessary to provide you with a
+      great experience. We do not sell your personal information to third parties.
     </div>
+  </section>
 
-    <h2>1. Information We Collect</h2>
+  <!-- 2 -->
+  <section id="information-we-collect">
+    <h2>2. Information We Collect</h2>
 
-    <h3>1.1 Information You Provide Directly</h3>
+    <h3>2.1 Information You Provide Directly</h3>
+    <table>
+      <tr>
+        <th>Data Type</th>
+        <th>Examples</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td><span class="badge">Account</span> Registration info</td>
+        <td>Email address, display name, password (hashed)</td>
+        <td>Create and authenticate your account</td>
+      </tr>
+      <tr>
+        <td><span class="badge">Profile</span> Profile details</td>
+        <td>Profile photo, bio, date of birth, gender, zodiac sign</td>
+        <td>Personalize your public profile</td>
+      </tr>
+      <tr>
+        <td><span class="badge">Content</span> User-generated content</td>
+        <td>Drawings, photos, captions, descriptions</td>
+        <td>Display content in the app and Discover feed</td>
+      </tr>
+      <tr>
+        <td><span class="badge">Social</span> Social activity</td>
+        <td>Friend requests, likes, weekly drawing submissions</td>
+        <td>Enable social features</td>
+      </tr>
+      <tr>
+        <td><span class="badge">Messages</span> Private messages</td>
+        <td>Text messages exchanged with friends</td>
+        <td>Power the in-app messaging feature</td>
+      </tr>
+    </table>
+
+    <h3>2.2 Information Collected Automatically</h3>
     <ul>
-      <li><strong>Account Information:</strong> When you create an account, we collect your email address, username, and password (stored in encrypted form).</li>
-      <li><strong>Profile Information:</strong> Profile photo, display name, and bio that you optionally add to your profile.</li>
-      <li><strong>User-Generated Content:</strong> Drawings, sketches, images, and captions you create or upload within the app.</li>
-      <li><strong>Communications:</strong> Messages you send to other users through the in-app messaging feature.</li>
-      <li><strong>Social Interactions:</strong> Friend requests, likes, comments, and other interactions with content.</li>
+      <li><strong>Device information:</strong> Device type, operating system version, unique device
+        identifiers (e.g., Expo push token).</li>
+      <li><strong>Usage data:</strong> Features used, screens visited, timestamps of actions (e.g.,
+        when a drawing was posted).</li>
+      <li><strong>Log data:</strong> Error logs, crash reports, and diagnostic information to help
+        us fix bugs.</li>
     </ul>
 
-    <h3>1.2 Information We Collect Automatically</h3>
-    <ul>
-      <li><strong>Usage Data:</strong> Features you use, screens you visit, time spent in the app, and interactions with content.</li>
-      <li><strong>Device Information:</strong> Device type, operating system version, unique device identifiers, and mobile network information.</li>
-      <li><strong>Log Data:</strong> IP address, app crashes, performance data, and diagnostic information.</li>
-      <li><strong>Push Notification Tokens:</strong> Device tokens used to deliver push notifications (e.g., new friend requests, likes, messages).</li>
-    </ul>
+    <h3>2.3 Information from Third Parties</h3>
+    <p>
+      If you sign in using a third-party identity provider (e.g., Apple, Google) in the future, we
+      may receive basic profile information such as your name and email address from that provider,
+      subject to the provider's own privacy policy.
+    </p>
+  </section>
 
-    <h3>1.3 Information from Third Parties</h3>
-    <ul>
-      <li><strong>Sign-In Providers:</strong> If you sign in using Apple ID or Google, we receive your name and email address as shared by that provider. We do not receive your password from these providers.</li>
-    </ul>
-
-    <h2>2. How We Use Your Information</h2>
+  <!-- 3 -->
+  <section id="how-we-use">
+    <h2>3. How We Use Your Information</h2>
     <p>We use the information we collect to:</p>
     <ul>
       <li>Create and manage your account and authenticate you securely.</li>
-      <li>Provide, operate, and improve Drawlink's features and services.</li>
-      <li>Display your profile and content to other users according to your privacy settings.</li>
-      <li>Enable social features such as following, friend requests, messaging, and discovery.</li>
-      <li>Send push notifications about activity related to your account (you can disable these in device settings).</li>
-      <li>Analyze usage trends to improve the app and user experience.</li>
-      <li>Detect and prevent fraud, abuse, spam, and violations of our Terms of Service.</li>
+      <li>Display your profile, drawings, and activity to you and other users.</li>
+      <li>Enable social features: friends, likes, weekly drawing contests, and leaderboards.</li>
+      <li>Deliver private messages between you and your friends.</li>
+      <li>Send you push notifications (friend requests, new messages, weekly drawing results, etc.).</li>
+      <li>Improve and personalize the app experience.</li>
+      <li>Monitor for abuse, fraud, spam, or violations of our Terms of Service.</li>
       <li>Comply with legal obligations.</li>
     </ul>
+    <p>
+      We rely on the following legal bases under GDPR: <strong>performance of a contract</strong>
+      (providing the service), <strong>legitimate interests</strong> (security, fraud prevention,
+      product improvement), and <strong>consent</strong> (push notifications, optional profile details).
+    </p>
+  </section>
 
-    <h2>3. How We Share Your Information</h2>
-    <p>We do <strong>not</strong> sell your personal information. We may share your information only in the following circumstances:</p>
+  <!-- 4 -->
+  <section id="sharing">
+    <h2>4. Sharing Your Information</h2>
+    <p>We do <strong>not sell</strong> your personal data. We may share data in the following limited circumstances:</p>
 
-    <h3>3.1 With Other Users</h3>
-    <p>Your username, profile photo, bio, and published drawings are visible to other users of Drawlink as part of normal app functionality. Messages are visible only to the intended recipient.</p>
+    <h3>4.1 Service Providers</h3>
+    <p>
+      We use trusted third-party service providers (listed in <a href="#third-parties">Section 8</a>)
+      to operate our infrastructure. They process data only on our behalf and under our instructions.
+    </p>
 
-    <h3>3.2 Service Providers</h3>
-    <p>We use trusted third-party service providers to help us operate Drawlink:</p>
+    <h3>4.2 Other Users</h3>
+    <p>
+      Information you post publicly (drawings, profile details, weekly contest entries) is visible to
+      other DrawLink users. Private messages are visible only to you and the recipient.
+    </p>
+
+    <h3>4.3 Legal Requirements</h3>
+    <p>
+      We may disclose your information if required by law, court order, or government authority, or
+      if we believe disclosure is necessary to protect the rights, property, or safety of DrawLink,
+      our users, or others.
+    </p>
+
+    <h3>4.4 Business Transfers</h3>
+    <p>
+      If DrawLink is involved in a merger, acquisition, or sale of assets, your information may be
+      transferred as part of that transaction. We will notify you of any such change in advance.
+    </p>
+  </section>
+
+  <!-- 5 -->
+  <section id="user-content">
+    <h2>5. User-Generated Content</h2>
+    <p>
+      DrawLink allows you to post drawings and photos. When you post content:
+    </p>
     <ul>
-      <li><strong>Supabase:</strong> Backend infrastructure, database storage, authentication, and real-time features. Data is stored securely on Supabase's servers.</li>
-      <li><strong>Apple Push Notification Service (APNS) / Firebase Cloud Messaging (FCM):</strong> To deliver push notifications to your device.</li>
-      <li><strong>Expo / React Native:</strong> App framework and over-the-air update delivery.</li>
+      <li>Content you post to <strong>public areas</strong> (Discover feed, weekly drawing contests)
+        is visible to all DrawLink users.</li>
+      <li>Content shared with <strong>friends only</strong> is restricted to your friend list.</li>
+      <li>You retain ownership of your original artwork. By posting, you grant DrawLink a
+        non-exclusive, royalty-free licence to display your content within the app.</li>
+      <li>You are responsible for ensuring your content does not infringe third-party rights or
+        violate our <a href="terms-of-service.html">Terms of Service</a>.</li>
     </ul>
-    <p>These providers are contractually obligated to use your information only for the purposes of providing services to us.</p>
+    <div class="highlight-box">
+      <strong>Deleting content:</strong> You can delete your own drawings and photos at any time
+      from your profile. Deleted content is removed from our servers within 30 days.
+    </div>
+  </section>
 
-    <h3>3.3 Legal Requirements</h3>
-    <p>We may disclose your information if required by law, court order, or governmental authority, or if we believe disclosure is necessary to protect the rights, property, or safety of Drawlink, our users, or the public.</p>
+  <!-- 6 -->
+  <section id="permissions">
+    <h2>6. Device Permissions</h2>
+    <p>DrawLink requests the following device permissions:</p>
+    <table>
+      <tr>
+        <th>Permission</th>
+        <th>Why We Need It</th>
+      </tr>
+      <tr>
+        <td>📷 Camera</td>
+        <td>To let you take and upload photos or drawings directly from your camera.</td>
+      </tr>
+      <tr>
+        <td>🖼️ Photo Library</td>
+        <td>To let you pick existing photos or drawings from your device to share.</td>
+      </tr>
+      <tr>
+        <td>🔔 Notifications</td>
+        <td>To send you push notifications about activity on your account (see <a href="#notifications">Section 7</a>).</td>
+      </tr>
+    </table>
+    <p>
+      All permissions are requested at runtime and can be revoked at any time through your device
+      settings. Revoking a permission may limit certain features of the app.
+    </p>
+  </section>
 
-    <h3>3.4 Business Transfers</h3>
-    <p>If Drawlink is involved in a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you before your information is subject to a different privacy policy.</p>
-
-    <h2>4. Data Retention</h2>
-    <p>We retain your personal information for as long as your account is active or as needed to provide our services. You can delete your account at any time from the app settings, which will remove your personal information from our active databases within 30 days. Some information may be retained in backup archives for up to 90 days before being permanently deleted.</p>
-
-    <h2>5. Security</h2>
-    <p>We implement industry-standard security measures to protect your information, including:</p>
+  <!-- 7 -->
+  <section id="notifications">
+    <h2>7. Push Notifications</h2>
+    <p>
+      With your permission, DrawLink sends push notifications to alert you about:
+    </p>
     <ul>
-      <li>Encrypted data transmission (HTTPS/TLS).</li>
-      <li>Securely hashed passwords (we never store plaintext passwords).</li>
-      <li>Row-Level Security (RLS) policies on our database to ensure users can only access data they are authorized to see.</li>
-      <li>Regular security reviews and access controls.</li>
+      <li>New friend requests and friend request acceptances.</li>
+      <li>New private messages from friends.</li>
+      <li>Likes and reactions on your drawings.</li>
+      <li>Weekly drawing contest updates and results.</li>
     </ul>
-    <p>No method of transmission over the internet or electronic storage is 100% secure. We strive to use commercially acceptable means to protect your information but cannot guarantee absolute security.</p>
+    <p>
+      You can opt out of push notifications at any time via your device's notification settings
+      (<strong>Settings › Notifications › DrawLink</strong>). You will still be able to use the app
+      after opting out.
+    </p>
+  </section>
 
-    <h2>6. Children's Privacy</h2>
-    <p>Drawlink is not directed to children under the age of 13 (or 16 in certain jurisdictions). We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately at <a href="mailto:privacy@drawlink.app">privacy@drawlink.app</a>. We will promptly delete such information.</p>
+  <!-- 8 -->
+  <section id="third-parties">
+    <h2>8. Third-Party Services</h2>
+    <p>DrawLink uses the following third-party services that may process your data:</p>
+    <table>
+      <tr>
+        <th>Service</th>
+        <th>Purpose</th>
+        <th>Privacy Policy</th>
+      </tr>
+      <tr>
+        <td><strong>Supabase</strong></td>
+        <td>Backend-as-a-service: authentication, database (user profiles, messages, drawings), file storage, and real-time features.</td>
+        <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td>
+      </tr>
+      <tr>
+        <td><strong>Expo / Expo Notifications</strong></td>
+        <td>Mobile app framework and push notification delivery.</td>
+        <td><a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></td>
+      </tr>
+      <tr>
+        <td><strong>Apple App Store</strong></td>
+        <td>App distribution (iOS). Apple may collect additional data per its own policies.</td>
+        <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+      </tr>
+      <tr>
+        <td><strong>Google Play Store</strong></td>
+        <td>App distribution (Android). Google may collect additional data per its own policies.</td>
+        <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+      </tr>
+    </table>
+  </section>
 
-    <h2>7. Your Rights and Choices</h2>
-    <p>Depending on your location, you may have certain rights regarding your personal information:</p>
+  <!-- 9 -->
+  <section id="data-retention">
+    <h2>9. Data Retention</h2>
+    <p>We retain your personal data for as long as your account is active or as needed to provide you with our services.</p>
+    <ul>
+      <li><strong>Account data:</strong> Retained until you delete your account.</li>
+      <li><strong>Drawings and photos:</strong> Removed within 30 days of deletion.</li>
+      <li><strong>Messages:</strong> Retained while both parties have active accounts. Deleted messages are purged within 30 days.</li>
+      <li><strong>Log / diagnostic data:</strong> Retained for up to 90 days.</li>
+    </ul>
+    <p>
+      When you delete your account, we will permanently delete all associated personal data within
+      <strong>30 days</strong>, except where we are required by law to retain it.
+    </p>
+  </section>
+
+  <!-- 10 -->
+  <section id="security">
+    <h2>10. Security</h2>
+    <p>
+      We implement industry-standard security measures to protect your data:
+    </p>
+    <ul>
+      <li>Passwords are hashed and never stored in plain text.</li>
+      <li>All data is transmitted over encrypted connections (HTTPS / TLS).</li>
+      <li>Our backend (Supabase) enforces Row Level Security (RLS) policies ensuring users can
+        only access data they are permitted to see.</li>
+      <li>We regularly review our security practices and update them as needed.</li>
+    </ul>
+    <p>
+      While we take security seriously, no method of transmission or storage is 100% secure. If you
+      suspect unauthorized access to your account, please contact us immediately at
+      <a href="mailto:support.drawlink@gmail.com">support.drawlink@gmail.com</a>.
+    </p>
+  </section>
+
+  <!-- 11 -->
+  <section id="children">
+    <h2>11. Children's Privacy</h2>
+    <p>
+      DrawLink is <strong>not intended for children under the age of 13</strong> (or under 16 in
+      certain jurisdictions, such as the European Economic Area). We do not knowingly collect
+      personal information from children under these ages.
+    </p>
+    <p>
+      If we become aware that a child under the applicable age has provided us with personal
+      information, we will take steps to delete that information and terminate the account as soon
+      as possible.
+    </p>
+    <p>
+      If you are a parent or guardian and believe your child has provided us with personal
+      information, please contact us at <a href="mailto:support.drawlink@gmail.com">support.drawlink@gmail.com</a>.
+    </p>
+  </section>
+
+  <!-- 12 -->
+  <section id="your-rights">
+    <h2>12. Your Rights</h2>
+    <p>Depending on your location, you may have the following rights regarding your personal data:</p>
     <ul>
       <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
-      <li><strong>Correction:</strong> Update or correct inaccurate information through your profile settings.</li>
-      <li><strong>Deletion:</strong> Delete your account and associated data from app settings or by contacting us.</li>
-      <li><strong>Portability:</strong> Request an export of your data in a portable format.</li>
-      <li><strong>Opt-Out of Notifications:</strong> Disable push notifications at any time through your device settings.</li>
+      <li><strong>Correction:</strong> Ask us to correct inaccurate or incomplete data.</li>
+      <li><strong>Deletion:</strong> Request deletion of your personal data ("right to be forgotten").
+        You can delete your account directly in the app via Settings.</li>
+      <li><strong>Portability:</strong> Request your data in a portable format.</li>
+      <li><strong>Objection / Restriction:</strong> Object to or restrict certain processing of your data.</li>
+      <li><strong>Withdraw Consent:</strong> Where processing is based on consent (e.g., push
+        notifications), you may withdraw that consent at any time.</li>
     </ul>
-    <p>To exercise these rights, contact us at <a href="mailto:privacy@drawlink.app">privacy@drawlink.app</a>.</p>
+    <p>
+      To exercise any of these rights, contact us at
+      <a href="mailto:support.drawlink@gmail.com">support.drawlink@gmail.com</a>. We will respond within
+      <strong>30 days</strong>.
+    </p>
+  </section>
 
-    <h2>8. International Data Transfers</h2>
-    <p>Drawlink is operated from Turkey. If you are located outside Turkey, your information may be transferred to and processed in countries where our service providers operate. We ensure that such transfers are made with appropriate safeguards in place.</p>
+  <!-- 13 -->
+  <section id="gdpr">
+    <h2>13. GDPR / International Users</h2>
+    <p>
+      If you are located in the European Economic Area (EEA), United Kingdom, or Switzerland,
+      DrawLink acts as the <strong>data controller</strong> for your personal data.
+    </p>
+    <p>
+      Where personal data is transferred outside the EEA (e.g., to Supabase servers), we ensure
+      appropriate safeguards are in place, such as Standard Contractual Clauses (SCCs).
+    </p>
+    <p>
+      You have the right to lodge a complaint with your local data protection authority if you
+      believe we have processed your data unlawfully.
+    </p>
+  </section>
 
-    <h2>9. Push Notifications</h2>
-    <p>With your permission, we send push notifications to inform you of in-app activity such as new friend requests, likes on your drawings, comments, and messages. You can opt out of specific notification types within the app or turn off all notifications through your device's system settings.</p>
-
-    <h2>10. Third-Party Links</h2>
-    <p>Our app may contain links to third-party websites or services. We are not responsible for the privacy practices of those third parties and encourage you to review their privacy policies.</p>
-
-    <h2>11. Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time. We will notify you of any material changes by updating the "Last Updated" date at the top of this page and, where appropriate, by sending a notification through the app. Your continued use of Drawlink after any changes constitutes your acceptance of the updated policy.</p>
-
-    <h2>12. Contact Us</h2>
-    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+  <!-- 14 -->
+  <section id="ccpa">
+    <h2>14. California Privacy Rights (CCPA)</h2>
+    <p>
+      If you are a California resident, the California Consumer Privacy Act (CCPA) grants you the
+      following rights:
+    </p>
     <ul>
-      <li><strong>Email:</strong> <a href="mailto:privacy@drawlink.app">privacy@drawlink.app</a></li>
-      <li><strong>Support:</strong> <a href="mailto:support@drawlink.app">support@drawlink.app</a></li>
+      <li>The right to know what personal information we collect and how it is used.</li>
+      <li>The right to delete your personal information.</li>
+      <li>The right to opt out of the sale of your personal information.
+        <strong>DrawLink does not sell personal information.</strong></li>
+      <li>The right to non-discrimination for exercising your privacy rights.</li>
     </ul>
-  </main>
+    <p>
+      To submit a CCPA request, contact us at
+      <a href="mailto:support.drawlink@gmail.com">support.drawlink@gmail.com</a>.
+    </p>
+  </section>
 
-  <footer>
-    &copy; 2026 Drawlink. All rights reserved. &nbsp;·&nbsp;
-    <a href="index.html">Home</a> &nbsp;·&nbsp;
-    <a href="terms-of-service.html">Terms of Service</a>
-  </footer>
+  <!-- 15 -->
+  <section id="changes">
+    <h2>15. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. When we make material changes, we will
+      notify you via an in-app notification or by updating the "Last updated" date at the top of
+      this page.
+    </p>
+    <p>
+      Your continued use of DrawLink after any changes are posted constitutes your acceptance of the
+      updated Privacy Policy. We encourage you to review this page periodically.
+    </p>
+  </section>
+
+  <!-- 16 -->
+  <section id="contact">
+    <h2>16. Contact Us</h2>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:support.drawlink@gmail.com">support.drawlink@gmail.com</a></li>
+      <li><strong>App:</strong> DrawLink › Settings › Help &amp; Support</li>
+    </ul>
+    <p>We aim to respond to all inquiries within <strong>30 days</strong>.</p>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 DrawLink. All rights reserved. &nbsp;|&nbsp;
+  <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp;
+  <a href="terms-of-service.html">Terms of Service</a>
+</footer>
+
 </body>
 </html>
