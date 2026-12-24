@@ -2,104 +2,58 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DrawLink – Legal & Support</title>
-  <meta name="description" content="DrawLink app legal documents and support – Privacy Policy, Terms of Service, and Help." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drawlink – Draw, share and join the weekly contest</title>
+  <meta name="description" content="Draw, join a new contest every week and chat with friends who love art." />
+  <meta name="theme-color" content="#1212F0" />
+  <link rel="alternate" hreflang="en" href="index.html" />
+  <link rel="alternate" hreflang="tr" href="index-tr.html" />
+  <link rel="icon" href="img/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --accent: #6C63FF;
-      --bg: #0F0F0F;
-      --surface: #1A1A2E;
-      --text: #E8E8F0;
-      --muted: #8888AA;
-    }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    .logo {
-      font-size: 2.5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #6C63FF, #A78BFA);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.5rem;
-      letter-spacing: -1px;
-    }
-    .tagline {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 3rem;
-      font-weight: 300;
-    }
-    .cards {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid rgba(108,99,255,0.2);
-      border-radius: 16px;
-      padding: 2rem 2.5rem;
-      text-align: center;
-      text-decoration: none;
-      color: var(--text);
-      min-width: 200px;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 32px rgba(108,99,255,0.25);
-    }
-    .card .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
-    .card h2 { font-size: 1.1rem; font-weight: 600; }
-    .card p { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
-    footer {
-      margin-top: 4rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="support.css" />
 </head>
 <body>
-  <div class="logo">DrawLink</div>
-  <p class="tagline">Connect through creativity</p>
-  <div class="cards">
-    <a href="privacy-policy.html" class="card">
-      <div class="icon">🔒</div>
-      <h2>Privacy Policy</h2>
-      <p>How we collect and protect your data</p>
-    </a>
-    <a href="terms-of-service.html" class="card">
-      <div class="icon">📋</div>
-      <h2>Terms of Service</h2>
-      <p>Rules and guidelines for using DrawLink</p>
-    </a>
-    <a href="support.html" class="card">
-      <div class="icon">💬</div>
-      <h2>Support</h2>
-      <p>Get help or contact our team</p>
-    </a>
-  </div>
+  <header class="cover">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="40" height="40" />Drawlink</a>
+      <nav class="langs" aria-label="Language">
+        <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="index-tr.html" lang="tr" hreflang="tr">Türkçe</a>
+      </nav>
+    </div>
+    <div class="wrap hero">
+      <div class="hero-text">
+        <h1>Share your drawing with the world.</h1>
+        <p>Draw, join a new contest every week and chat with friends who love art.</p>
+      </div>
+      <img class="piko" src="img/piko.png" alt="" width="600" height="491" />
+    </div>
+  </header>
+
+  <main class="sheet">
+    <div class="wrap links">
+        <a href="support.html">
+          <h2>Support</h2>
+          <p>Answers to common questions, and how to reach us</p>
+        </a>
+        <a href="privacy-policy.html">
+          <h2>Privacy Policy</h2>
+          <p>What we collect and how we protect it</p>
+        </a>
+        <a href="terms-of-service.html">
+          <h2>Terms of Service</h2>
+          <p>The rules for using Drawlink</p>
+        </a>
+    </div>
+  </main>
+
   <footer>
-    &copy; 2026 DrawLink. All rights reserved.<br/>
-    Contact: <a href="mailto:drawlink.support@gmail.com" style="color: var(--accent); text-decoration: none;">drawlink.support@gmail.com</a>
+    <div class="wrap">
+      <span>© 2026 Drawlink</span>
+      <a href="mailto:drawlink.support@gmail.com">drawlink.support@gmail.com</a>
+    </div>
   </footer>
 </body>
 </html>
